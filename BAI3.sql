@@ -1,0 +1,21 @@
+
+CREATE DATABASE IF NOT EXISTS customers;
+USE customers;
+
+CREATE TABLE CUSTOMERS (
+    CustomerID INT PRIMARY KEY,
+    FullName VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) NOT NULL ,
+    Age INT CHECK (Age >= 18 AND Age <= 120)
+);
+
+CREATE TABLE ORDERS (
+    OrderID INT PRIMARY KEY,
+    OrderDate DATE DEFAULT (CURRENT_DATE),
+    TotalAmount DECIMAL(10,2) NOT NULL,
+    CustomerID INT NOT NULL,
+
+    CONSTRAINT fk_customer
+    FOREIGN KEY (CustomerID)
+    REFERENCES CUSTOMERS(CustomerID)
+);
